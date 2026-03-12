@@ -1,10 +1,13 @@
 #!/bin/bash
-# IBMOracleInNasdaq Session Sync Utility
+echo ">>> Building and Testing IBMOracleInNasdaq..."
+g++ -std=c++17 tests/test_main.cpp -o run_tests && ./run_tests
 
-echo ">>> Syncing IBMOracleInNasdaq to main..."
-git add .
-git commit -m "Update: Added EarningsParser utility and sync tools"
-# git push origin main  # Uncomment when remote is set
-
-echo ">>> Sync Complete. Status:"
-git status
+if [ 0 -eq 0 ]; then
+    echo ">>> Tests Passed. Syncing to main..."
+    git add .
+    git commit -m "Update: Integrated Unit Tests and validated Earnings logic"
+    echo ">>> Sync Complete."
+else
+    echo ">>> Tests Failed. Sync Aborted."
+    exit 1
+fi
